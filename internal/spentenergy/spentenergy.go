@@ -1,6 +1,7 @@
 package spentenergy
 
 import (
+	"fmt"
 	"time"
 )
 
@@ -13,17 +14,81 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	if steps <= 0 {
+		return 0, fmt.Errorf("количество шагов должно быть положительным")
+	}
+
+	if weight <= 0 {
+		return 0, fmt.Errorf("вес должен быть положительным")
+	}
+
+	if height <= 0 {
+		return 0, fmt.Errorf("рост должен быть положительным")
+	}
+
+	if duration <= 0 {
+		return 0, fmt.Errorf("продолжительность должна быть положительной")
+	}
+
+	avgSpeed := MeanSpeed(steps, height, duration)
+	if avgSpeed <= 0 {
+		return 0, fmt.Errorf("не удалось рассчитать среднюю скорость")
+	}
+
+	durationInMinutes := duration.Minutes()
+	calories := ((weight * avgSpeed * durationInMinutes) / minInH) * walkingCaloriesCoefficient
+
+	return calories, nil
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	if steps <= 0 {
+		return 0, fmt.Errorf("количество шагов должно быть положительным")
+	}
+
+	if weight <= 0 {
+		return 0, fmt.Errorf("вес должен быть положительным")
+	}
+
+	if height <= 0 {
+		return 0, fmt.Errorf("рост должен быть положительным")
+	}
+
+	if duration <= 0 {
+		return 0, fmt.Errorf("продолжительность должна быть положительной")
+	}
+
+	avgSpeed := MeanSpeed(steps, height, duration)
+	if avgSpeed <= 0 {
+		return 0, fmt.Errorf("не удалось рассчитать среднюю скорость")
+	}
+
+	durationInMinutes := duration.Minutes()
+	calories := (weight * avgSpeed * durationInMinutes) / minInH
+
+	return calories, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
+	if steps <= 0 || height <= 0 || duration <= 0 {
+		return 0
+	}
+
+	distance := Distance(steps, height)
+	if distance <= 0 {
+		return 0
+	}
+
+	durationInHours := duration.Hours()
+
+	return distance / durationInHours
 }
 
 func Distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
+	if steps <= 0 || height <= 0 {
+		return 0
+	}
+
+	stepLength := height * stepLengthCoefficient
+	return (float64(steps) * stepLength) / mInKm
 }
