@@ -27,11 +27,19 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return err
 	}
 
+	if steps <= 0 {
+		return fmt.Errorf("количество шагов должно быть положительным")
+	}
+
 	ds.Steps = steps
 
 	duration, err := time.ParseDuration(parts[1])
 	if err != nil {
 		return err
+	}
+
+	if duration <= 0 {
+		return fmt.Errorf("продолжительность должна быть положительной")
 	}
 
 	ds.Duration = duration
